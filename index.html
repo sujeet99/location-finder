@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Location</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #74ebd5 0%, #9face6 100%);
+      margin: 0;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 320px;
+      transition: transform 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+    .info {
+      font-size: 18px;
+      margin: 10px 0;
+      color: #444;
+      font-weight: 500;
+    }
+    button {
+      padding: 12px 25px;
+      margin-top: 20px;
+      border: none;
+      border-radius: 25px;
+      background: #6c63ff;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background: #574b90;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>📍 Your Location</h2>
+    <p id="lat" class="info">Latitude: --</p>
+    <p id="lon" class="info">Longitude: --</p>
+    <button onclick="getLocation()">Get My Location</button>
+  </div>
+
+  <script>
+    function getLocation() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(showPosition, showError);
+      } else {
+        alert("❌ Geolocation not supported in your browser.");
+      }
+    }
+
+    function showPosition(position) {
+      document.getElementById("lat").innerText = "Latitude: " + position.coords.latitude.toFixed(6);
+      document.getElementById("lon").innerText = "Longitude: " + position.coords.longitude.toFixed(6);
+    }
+
+    function showError(error) {
+      switch(error.code) {
+        case error.PERMISSION_DENIED:
+          alert("⚠️ Location access denied by user.");
+          break;
+        case error.POSITION_UNAVAILABLE:
+          alert("⚠️ Location unavailable.");
+          break;
+        case error.TIMEOUT:
+          alert("⚠️ Location request timed out.");
+          break;
+        case error.UNKNOWN_ERROR:
+          alert("⚠️ Unknown error occurred.");
+          break;
+      }
+    }
+  </script>
+</body>
+</html>
